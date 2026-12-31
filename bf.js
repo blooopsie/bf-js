@@ -87,8 +87,21 @@ let mem = [0];
 let code = prompt();
 let ptr = 0;
 let insptr = 0;
+function matching_bracket_sq(string, index) {
+    let depth = 0;
+
+    let depth_list = [];
+
+    for (const char of string) {
+        if (char == "[") {
+            depth += 1;
+            depth_list.push(depth);
+        }
+    }
+}
 function trueMod(a, b) {
     return ((a % b) + b) % b;
+}
 function left() {
     if (ptr === 0) {
         mem.toSpliced(0, 0, 0);
@@ -105,5 +118,8 @@ function right() {
 }
 function inc() {
     mem[ptr] = trueMod(mem[ptr] + 1, 256);
+}
+function dec() {
+    mem[ptr] = trueMod(mem[ptr] - 1, 256);
 }
 /* WIP */
