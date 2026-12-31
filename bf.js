@@ -87,18 +87,20 @@ let mem = [0];
 let code = prompt();
 let ptr = 0;
 let insptr = 0;
-function matching_bracket_sq(string, index) {
+function match_sq(str, index) {
     let depth = 0;
-
-    let depth_list = [];
-
-    for (const char of string) {
+    let d_li = [];
+    for (const char of str) {
         if (char == "[") {
             depth += 1;
-            depth_list.push(depth);
+            d_li.push(depth);
+        } else if (char == "]") {
+            depth -= 1;
+            d_li.push(depth);
+        } else {
+            d_li.push(depth);
         }
     }
-}
 function trueMod(a, b) {
     return ((a % b) + b) % b;
 }
@@ -121,5 +123,11 @@ function inc() {
 }
 function dec() {
     mem[ptr] = trueMod(mem[ptr] - 1, 256);
+}
+function inp() {
+    mem[ptr] = prompt().charCodeAt(0);
+}
+function outp() {
+    process.stdout.write(String.fromCharCode(mem[ptr]));
 }
 /* WIP */
